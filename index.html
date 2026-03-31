@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momentum Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Plan with intention</p>
+        <h1>Momentum Tasks</h1>
+        <p class="subtitle">
+          A focused to-do dashboard with priorities, deadlines, and smart filters.
+        </p>
+      </header>
+
+      <section class="composer card" aria-labelledby="newTaskHeading">
+        <h2 id="newTaskHeading">Add New Task</h2>
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <label>
+            Title
+            <input id="titleInput" name="title" type="text" maxlength="120" required placeholder="What do you need to get done?" />
+          </label>
+
+          <label>
+            Notes
+            <textarea id="notesInput" name="notes" rows="3" maxlength="400" placeholder="Optional details"></textarea>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Due date
+              <input id="dueInput" name="due" type="date" />
+            </label>
+
+            <label>
+              Priority
+              <select id="priorityInput" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Add Task</button>
+            <button class="btn ghost" id="clearFormBtn" type="button">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar card" aria-label="Task controls">
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">Search tasks</label>
+          <input id="searchInput" type="search" placeholder="Search title or notes" />
+        </div>
+
+        <div class="toolbar-group">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all" selected>All</option>
+            <option value="active">Active</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="priorityFilter">Priority</label>
+          <select id="priorityFilter">
+            <option value="all" selected>All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="sortBy">Sort</label>
+          <select id="sortBy">
+            <option value="newest" selected>Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="dueSoon">Due soon</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat card">
+          <p>Total</p>
+          <strong id="totalStat">0</strong>
+        </article>
+        <article class="stat card">
+          <p>Active</p>
+          <strong id="activeStat">0</strong>
+        </article>
+        <article class="stat card">
+          <p>Completed</p>
+          <strong id="doneStat">0</strong>
+        </article>
+        <article class="stat card">
+          <p>Due Today</p>
+          <strong id="todayStat">0</strong>
+        </article>
+      </section>
+
+      <section class="list-shell card" aria-labelledby="tasksHeading">
+        <div class="list-head">
+          <h2 id="tasksHeading">Tasks</h2>
+          <div class="list-actions">
+            <button id="markAllBtn" class="btn ghost" type="button">Mark all complete</button>
+            <button id="clearDoneBtn" class="btn danger" type="button">Clear completed</button>
+          </div>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state">No tasks yet. Add your first task above.</p>
+      </section>
+    </main>
+
+    <template id="taskItemTemplate">
+      <li class="task-item">
+        <div class="task-main">
+          <button class="toggle-btn" type="button" aria-label="Toggle completion"></button>
+          <div class="task-copy">
+            <h3 class="task-title"></h3>
+            <p class="task-notes"></p>
+            <div class="meta-row">
+              <span class="chip due-chip"></span>
+              <span class="chip priority-chip"></span>
+              <span class="chip created-chip"></span>
+            </div>
+          </div>
+        </div>
+        <div class="task-actions">
+          <button class="btn small ghost edit-btn" type="button">Edit</button>
+          <button class="btn small danger delete-btn" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
